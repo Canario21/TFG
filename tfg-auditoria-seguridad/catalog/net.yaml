@@ -18,10 +18,14 @@ reglas:
       parametro: net.ipv4.ip_forward
       esperado: "0"
     remediacion:
-      comando: 'sysctl -w net.ipv4.ip_forward=0'
+      # El núcleo acopla ip_forward con accept_redirects (un router ignora los
+      # ICMP redirects) y el rollback aplica las reglas en orden inverso. Por
+      # eso esta regla reafirma accept_redirects justo después de tocar el
+      # forwarding, para que el estado final sea determinista en ambos sentidos.
+      comando: 'sysctl -w net.ipv4.ip_forward=0 && sysctl -w net.ipv4.conf.all.accept_redirects=0'
       reversible: true
     rollback:
-      comando: 'sysctl -w net.ipv4.ip_forward=1'
+      comando: 'sysctl -w net.ipv4.ip_forward=1 && sysctl -w net.ipv4.conf.all.accept_redirects=1'
 
   - id: NET-002
     titulo: Aceptación de redirecciones ICMP habilitada

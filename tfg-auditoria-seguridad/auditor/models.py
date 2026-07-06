@@ -33,6 +33,7 @@ class Accion:
     comando: str
     requiere_root: bool = True
     reversible: bool = True
+    timeout: int = 120   # segundos; se amplía en acciones largas como apt upgrade
 
 
 @dataclass

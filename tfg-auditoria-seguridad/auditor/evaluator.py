@@ -187,4 +187,4 @@ if __name__ == "__main__":
         print(f"{r.rule_id:10} {r.estado:12} {r.peso:>4}  {r.valor_obtenido} ({r.valor_esperado})  [{r.detalle}]")
     incumplidas = [r for r in resultados if r.estado == constants.INCUMPLE]
     superficie = sum(r.peso for r in incumplidas)
-    print(f"\n{len(incumplidas)}/{len(resultados)} reglas incumplidas · superficie expuesta = {superficie}")
+    print(f"\n{len(incumplidas)}/{len(resultados)} reglas incumplidas · superficie (solo reglas) = {superficie}")

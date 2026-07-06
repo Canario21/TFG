@@ -47,7 +47,9 @@ class Remediator:
         for regla in reglas:
             if regla.id not in incumplidas or regla.remediacion is None:
                 continue
-            res = self.executor.ejecutar(regla.remediacion.comando, shell=True)
+            res = self.executor.ejecutar(
+                regla.remediacion.comando, shell=True, timeout=regla.remediacion.timeout
+            )
             aplicadas.append(
                 AccionAplicada(
                     rule_id=regla.id,
@@ -68,7 +70,9 @@ class Remediator:
             regla = reglas_por_id.get(entrada.get("rule_id"))
             if regla is None or regla.rollback is None:
                 continue
-            res = self.executor.ejecutar(regla.rollback.comando, shell=True)
+            res = self.executor.ejecutar(
+                regla.rollback.comando, shell=True, timeout=regla.rollback.timeout
+            )
             revertidas.append(
                 AccionAplicada(
                     rule_id=regla.id,

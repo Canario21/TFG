@@ -19,6 +19,7 @@ reglas:
     remediacion:
       comando: 'apt-get update && apt-get upgrade -y'
       reversible: false
+      timeout: 900
 
   - id: UPD-002
     titulo: Actualizaciones automáticas deshabilitadas

@@ -52,6 +52,7 @@ def _construir_accion(datos: Optional[dict]) -> Optional[Accion]:
         comando=datos["comando"],
         requiere_root=datos.get("requiere_root", True),
         reversible=datos.get("reversible", True),
+        timeout=datos.get("timeout", 120),
     )
 
 
