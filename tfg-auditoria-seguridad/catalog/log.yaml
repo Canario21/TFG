@@ -32,10 +32,15 @@ reglas:
       operador: en_conjunto
       esperado: ["persistent", "auto"]
     remediacion:
-      comando: 'sed -i "s/Storage=volatile/Storage=persistent/" /etc/systemd/journald.conf.d/00-vulnerable.conf && systemctl restart systemd-journald'
+      # Escribe un drop-in propio en vez de editar el de vulnerable.sh, para no
+      # depender de que ese fichero exista (portable a un sistema que nunca
+      # pasó por el aprovisionamiento vulnerable). El prefijo 01 ordena
+      # alfabéticamente después de 00-vulnerable.conf, de modo que journald
+      # aplica este valor el último y prevalece si ambos ficheros coexisten.
+      comando: 'mkdir -p /etc/systemd/journald.conf.d && printf "[Journal]\nStorage=persistent\n" > /etc/systemd/journald.conf.d/01-hardening.conf && systemctl restart systemd-journald'
       reversible: true
     rollback:
-      comando: 'sed -i "s/Storage=persistent/Storage=volatile/" /etc/systemd/journald.conf.d/00-vulnerable.conf && systemctl restart systemd-journald'
+      comando: 'rm -f /etc/systemd/journald.conf.d/01-hardening.conf && systemctl restart systemd-journald'
 
   - id: LOG-003
     titulo: Servicio rsyslog inactivo
