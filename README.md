@@ -22,7 +22,7 @@ Telecomunicación (EITE, Universidad de Las Palmas de Gran Canaria).
       auditor/    Paquete Python con la lógica de la herramienta
       catalog/    Catálogo de reglas en YAML y pesos de severidad
       lab/        Aprovisionamiento del escenario vulnerable de pruebas
-      analisis/   Script para comparar informes de auditoría
+      analisis/   Script para comparar los informes generados durante la auditoría
 
 ## Inicio rápido
 
